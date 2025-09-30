@@ -8,6 +8,7 @@ import { calculateFocusStats } from './metrics';
 const CollaborationBoardOptimized = () => {
   const [team, setTeam] = React.useState('Platform');
   const [onlyDelayed, setOnlyDelayed] = React.useState(false);
+  const [highlightedTaskId, setHighlightedTaskId] = React.useState(null);
 
   const handleTeamChange = React.useCallback(value => {
     setTeam(value);
@@ -40,6 +41,28 @@ const CollaborationBoardOptimized = () => {
     return grouped;
   }, [team, onlyDelayed]);
 
+  React.useEffect(() => {
+    const relevantTasks = tasks.filter(task => {
+      const matchesTeam = !team || task.team === team;
+      const matchesDelay = !onlyDelayed || task.dueInDays <= 3 || task.blocked;
+      return matchesTeam && matchesDelay;
+    });
+
+    if (!relevantTasks.length) {
+      setHighlightedTaskId(null);
+      return;
+    }
+
+    let index = 0;
+    setHighlightedTaskId(relevantTasks[index].id);
+    const intervalId = window.setInterval(() => {
+      index = (index + 1) % relevantTasks.length;
+      setHighlightedTaskId(relevantTasks[index].id);
+    }, 4500);
+
+    return () => window.clearInterval(intervalId);
+  }, [team, onlyDelayed]);
+
   const activityItems = React.useMemo(() => activityFeed.slice(0, 6), []);
 
   const handleReassign = React.useCallback(id => {
@@ -70,6 +93,7 @@ const CollaborationBoardOptimized = () => {
             columns={columns}
             columnTasks={columnTasks}
             onReassign={handleReassign}
+            highlightedTaskId={highlightedTaskId}
           />
         </div>
         <ActivitySidebarOptimized items={activityItems} />

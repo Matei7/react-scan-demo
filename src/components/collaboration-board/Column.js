@@ -1,7 +1,7 @@
 import React from 'react';
 import TaskCard from './TaskCard';
 
-const Column = ({ title, tasks, onReassign }) => {
+const Column = ({ title, tasks, onReassign, highlightedTaskId }) => {
   console.log(`Column render ${title}`);
 
   return (
@@ -12,7 +12,12 @@ const Column = ({ title, tasks, onReassign }) => {
       </header>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         {tasks.slice(0, 4).map(task => (
-          <TaskCard key={task.id} task={task} onReassign={onReassign} />
+          <TaskCard
+            key={task.id}
+            task={task}
+            onReassign={onReassign}
+            isHighlighted={highlightedTaskId === task.id}
+          />
         ))}
       </div>
       <small>Showing 4 of {tasks.length} cards</small>

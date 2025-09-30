@@ -1,7 +1,7 @@
 import React from 'react';
 import Column from './Column';
 
-const ColumnList = ({ columns, tasks, team, onlyDelayed, onReassign }) => {
+const ColumnList = ({ columns, tasks, team, onlyDelayed, onReassign, highlightedTaskId }) => {
   console.log('ColumnList render');
 
   return (
@@ -20,6 +20,7 @@ const ColumnList = ({ columns, tasks, team, onlyDelayed, onReassign }) => {
             title={column.title}
             tasks={columnTasks}
             onReassign={onReassign}
+            highlightedTaskId={highlightedTaskId}
           />
         );
       })}

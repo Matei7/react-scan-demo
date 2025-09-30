@@ -9,17 +9,81 @@
   box-sizing: border-box;
 }
 
+body {
+  margin: 0;
+}
+
 .App {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f2f5fb;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  border: none;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.2);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.nav-link:hover {
+  background: rgba(148, 163, 184, 0.35);
+  transform: translateY(-1px);
+}
+
+.nav-link--active {
+  background: #38bdf8;
+  color: #0f172a;
 }
 
 .layout {
+  flex: 1;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 3rem 1.5rem 4rem;
   display: flex;
+}
+
+.page {
+  width: 100%;
+  display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .page-header {
@@ -40,6 +104,23 @@
   color: #4d5a6d;
 }
 
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.section-header h1 {
+  margin: 0;
+  font-size: 2.1rem;
+}
+
+.section-header p {
+  margin: 0;
+  max-width: 720px;
+  color: #4d5a6d;
+}
+
 .example-group {
   display: flex;
   flex-direction: column;
@@ -52,10 +133,10 @@
   gap: 1.5rem;
 }
 
-
 .pair-grid.compact {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
+
 .quick-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -114,13 +195,13 @@
   color: #64748b;
 }
 
-
 .grid {
   display: grid;
   gap: 1.25rem;
 }
 
-.example button {
+.example button,
+.cta-button {
   align-self: flex-start;
   padding: 0.45rem 0.85rem;
   border-radius: 8px;
@@ -130,10 +211,13 @@
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+  transition: background 120ms ease, transform 120ms ease;
 }
 
-.example button:hover {
+.example button:hover,
+.cta-button:hover {
   background: #1d4ed8;
+  transform: translateY(-1px);
 }
 
 .example ul {
@@ -208,6 +292,171 @@ pre {
   padding: 1rem;
   border-radius: 12px;
   overflow: auto;
+}
+
+
+.tip-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 auto;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: 0 12px 24px rgba(14, 116, 233, 0.12);
+  animation: bannerFade 0.6s ease;
+}
+
+.tip-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #38bdf8;
+  animation: syncDot 1.8s ease-in-out infinite;
+}
+
+@keyframes bannerFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.intro-card {
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.action-row button {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.action-row button:hover {
+  background: #0ea5e9;
+  transform: translateY(-1px);
+}
+
+
+.card-wrapper {
+  position: relative;
+  display: flex;
+}
+
+.card-wrapper .card {
+  flex: 1;
+}
+
+.card-wrapper.is-syncing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.45), transparent 55%);
+  opacity: 0;
+  animation: syncFlash 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.sync-status--active {
+  color: #0ea5e9;
+}
+
+.sync-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  transition: background 120ms ease;
+}
+
+.sync-status--active .sync-dot {
+  background: #0ea5e9;
+  animation: syncDot 1.2s ease-in-out infinite;
+}
+
+.task-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.task-card--highlight {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(56, 189, 248, 0.25);
+}
+
+.task-card--highlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  animation: taskPulse 1.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes syncDot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(14, 165, 233, 0);
+    transform: scale(1.15);
+  }
+}
+
+@keyframes syncFlash {
+  0% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes taskPulse {
+  0% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 900px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 720px) {

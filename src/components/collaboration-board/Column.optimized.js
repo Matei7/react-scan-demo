@@ -1,7 +1,7 @@
 import React from 'react';
 import TaskCardOptimized from './TaskCard.optimized';
 
-const ColumnOptimized = React.memo(({ title, tasks, onReassign }) => {
+const ColumnOptimized = React.memo(({ title, tasks, onReassign, highlightedTaskId }) => {
   console.log(`Column render (optimized) ${title}`);
 
   return (
@@ -12,7 +12,12 @@ const ColumnOptimized = React.memo(({ title, tasks, onReassign }) => {
       </header>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         {tasks.slice(0, 4).map(task => (
-          <TaskCardOptimized key={task.id} task={task} onReassign={onReassign} />
+          <TaskCardOptimized
+            key={task.id}
+            task={task}
+            onReassign={onReassign}
+            isHighlighted={highlightedTaskId === task.id}
+          />
         ))}
       </div>
       <small>Showing 4 of {tasks.length} cards</small>

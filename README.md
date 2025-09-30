@@ -6,18 +6,28 @@ A curated set of React components that intentionally showcase rendering pitfalls
 
 ```bash
 npm install
-npm run start       # plain CRA dev server
-npm run scan        # dev server launched through react-scan
+npm run start       # plain CRA dev server (http://localhost:3010)
+npm run scan        # spins up the dev server and attaches React Scan
 ```
 
-> The `scan` script expects `react-scan` to be available globally (`npm install -g react-scan`) or somewhere on your PATH. It simply wraps `npm run start`, so all CRA environment variables continue to work.
+The dev server is pinned to http://localhost:3010 so ports stay predictable during demos. The `scan` helper expects the `react-scan` CLI to be installed globally (`npm install -g react-scan`) or available on your PATH.
+
+## Navigation
+- Overview: `/` — intro cards with quick links to each demo family.
+- Complex workflows: `/workflows` — hub for the advanced scenarios with quick links to each pair. Direct links also live in the header menu.
+  - `/workflows/analytics` — analytics dashboard pair.
+  - `/workflows/mega-form` — team settings form pair.
+  - `/workflows/collaboration` — collaboration board pair.
+- Simplified reproductions: `/simplified` — paired problem/solution tiles for teaching individual concepts.
+
+Switch between pages using the top navigation bar or by browsing directly to the route.
 
 ## What to demo
 
 **Complex workflows**
-- `AnalyticsDashboard` / `AnalyticsDashboardOptimized`: heavy summary math plus large tables to highlight memoized derived data.
+- `AnalyticsDashboard` / `AnalyticsDashboardOptimized`: heavy summary math plus large tables to highlight memoized derived data, complete with auto-sync pulses to make the churn obvious.
 - `MegaForm` / `MegaFormOptimized`: a monolithic settings form versus a reducer-based layout with stable field handlers.
-- `CollaborationBoard` / `CollaborationBoardOptimized`: a cross-team Kanban board with derived statistics, activity sidebars, and nested cards.
+- `CollaborationBoard` / `CollaborationBoardOptimized`: a cross-team Kanban board with derived statistics, activity sidebars, and rotating card highlights.
 
 Each workflow lives in its own folder under `src/components/` (for example `analytics-dashboard/FilterBar.js`, `collaboration-board/Column.optimized.js`). This makes it easy to jump straight to the subcomponent React Scan flags during a presentation.
 

@@ -17,7 +17,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "scan": "react-scan npm run start"
+    "scan": "react-scripts start && npx react-scan localhost:3010"
   },
   "eslintConfig": {
     "extends": [

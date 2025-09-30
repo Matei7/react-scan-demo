@@ -1,14 +1,16 @@
 import React from 'react';
 
-const TaskCardOptimized = React.memo(({ task, onReassign }) => {
+const TaskCardOptimized = React.memo(({ task, onReassign, isHighlighted }) => {
   console.log(`TaskCard render (optimized) ${task.id}`);
 
   const handleReassign = React.useCallback(() => {
     onReassign(task.id);
   }, [onReassign, task.id]);
 
+  const cardClass = isHighlighted ? 'card task-card task-card--highlight' : 'card task-card';
+
   return (
-    <article className="card" style={{ gap: '0.4rem', padding: '1rem' }}>
+    <article className={cardClass} style={{ gap: '0.4rem', padding: '1rem' }}>
       <header style={{ display: 'flex', justifyContent: 'space-between' }}>
         <strong>{task.id}</strong>
         <span>{task.owner}</span>

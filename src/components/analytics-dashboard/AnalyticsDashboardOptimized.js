@@ -8,6 +8,28 @@ import SummaryPanelOptimized from './SummaryPanel.optimized';
 const AnalyticsDashboardOptimized = () => {
   const [query, setQuery] = React.useState('');
   const [status, setStatus] = React.useState('all');
+  const [lastSync, setLastSync] = React.useState(() => new Date());
+  const [isSyncing, setIsSyncing] = React.useState(false);
+
+  React.useEffect(() => {
+    let intervalId;
+    let timeoutId;
+    const runSync = () => {
+      setIsSyncing(true);
+      timeoutId = window.setTimeout(() => {
+        setLastSync(new Date());
+        setIsSyncing(false);
+      }, 900);
+    };
+
+    runSync();
+    intervalId = window.setInterval(runSync, 7000);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.clearTimeout(timeoutId);
+    };
+  }, []);
 
   const handleQueryChange = React.useCallback(value => {
     setQuery(value);
@@ -34,8 +56,14 @@ const AnalyticsDashboardOptimized = () => {
         status={status}
         onStatusChange={handleStatusChange}
       />
+      <div className={isSyncing ? 'sync-status sync-status--active' : 'sync-status'}>
+        <span className="sync-dot" aria-hidden="true" />
+        <span>{isSyncing ? 'Syncing metrics…' : `Last sync ${lastSync.toLocaleTimeString()}`}</span>
+      </div>
       <div className="grid">
-        <SummaryPanelOptimized data={transactions} />
+        <div className={isSyncing ? 'card-wrapper is-syncing' : 'card-wrapper'}>
+          <SummaryPanelOptimized data={transactions} />
+        </div>
         <DealsTableOptimized records={filteredDeals} />
         <ActivityPanelOptimized events={activityLog} />
       </div>

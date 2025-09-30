@@ -8,8 +8,31 @@ import { calculateFocusStats } from './metrics';
 const CollaborationBoard = () => {
   const [team, setTeam] = React.useState('Platform');
   const [onlyDelayed, setOnlyDelayed] = React.useState(false);
+  const [highlightedTaskId, setHighlightedTaskId] = React.useState(null);
 
   const stats = calculateFocusStats(tasks, team);
+
+  React.useEffect(() => {
+    const relevantTasks = tasks.filter(task => {
+      const matchesTeam = !team || task.team === team;
+      const matchesDelay = !onlyDelayed || task.dueInDays <= 3 || task.blocked;
+      return matchesTeam && matchesDelay;
+    });
+
+    if (!relevantTasks.length) {
+      setHighlightedTaskId(null);
+      return;
+    }
+
+    let index = 0;
+    setHighlightedTaskId(relevantTasks[index].id);
+    const intervalId = window.setInterval(() => {
+      index = (index + 1) % relevantTasks.length;
+      setHighlightedTaskId(relevantTasks[index].id);
+    }, 4500);
+
+    return () => window.clearInterval(intervalId);
+  }, [team, onlyDelayed]);
 
   return (
     <div className="example collaboration-board" style={{ gap: '1.5rem' }}>
@@ -37,6 +60,7 @@ const CollaborationBoard = () => {
             team={team}
             onlyDelayed={onlyDelayed}
             onReassign={payload => console.log('Reassign requested', payload)}
+            highlightedTaskId={highlightedTaskId}
           />
         </div>
         <ActivitySidebar items={activityFeed.slice(0, 6)} />

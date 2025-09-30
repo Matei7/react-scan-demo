@@ -1,70 +1,45 @@
-# Getting Started with Create React App
+# React Scan Demo Gallery
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A curated set of React components that intentionally showcase rendering pitfalls and their optimized counterparts. Use this project to run live walkthroughs with [React Scan](https://github.com/react-scan/react-scan) and demonstrate how the inspector flags noisy renders, context churn, and state management wins.
 
-## Available Scripts
+## Quick start
 
-In the project directory, you can run:
+```bash
+npm install
+npm run start       # plain CRA dev server
+npm run scan        # dev server launched through react-scan
+```
 
-### `npm start`
+> The `scan` script expects `react-scan` to be available globally (`npm install -g react-scan`) or somewhere on your PATH. It simply wraps `npm run start`, so all CRA environment variables continue to work.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What to demo
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+**Complex workflows**
+- `AnalyticsDashboard` / `AnalyticsDashboardOptimized`: heavy summary math plus large tables to highlight memoized derived data.
+- `MegaForm` / `MegaFormOptimized`: a monolithic settings form versus a reducer-based layout with stable field handlers.
+- `CollaborationBoard` / `CollaborationBoardOptimized`: a cross-team Kanban board with derived statistics, activity sidebars, and nested cards.
 
-### `npm test`
+Each workflow lives in its own folder under `src/components/` (for example `analytics-dashboard/FilterBar.js`, `collaboration-board/Column.optimized.js`). This makes it easy to jump straight to the subcomponent React Scan flags during a presentation.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Simplified reproductions**
+All small repros are grouped in `src/components/simplified/`:
 
-### `npm run build`
+- `object-prop`: `ObjectPropProblem` vs `ObjectPropSolution` — inline object literal versus memoized data.
+- `function-prop`: `FunctionPropProblem` vs `FunctionPropSolution` — inline callback versus `useCallback`.
+- `no-memo`: `NoMemoProblem` vs `NoMemoSolution` — uncontrolled child versus `React.memo`.
+- `unnecessary-state`: `UnnecessaryStateProblem` vs `UnnecessaryStateSolution` — colocated ticking state versus derived state extracted to a child.
+- `frequent-context`: `ChattyTheme` — context churn forcing passive children to re-render.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The UI (`src/App.js`) renders each pair side-by-side inside compact grids so you can drag either tile into React Scan and immediately compare the render waterfall.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Production build
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm run build
+```
 
-### `npm run eject`
+Builds an optimized bundle that you can host or capture for screen recordings.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Questions, tweaks, or new scenarios you want covered? Open an issue or extend the gallery with your own components.

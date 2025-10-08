@@ -2,6 +2,7 @@ import React from 'react';
 import Column from './Column';
 
 const ColumnList = ({ columns, tasks, team, onlyDelayed, onReassign, highlightedTaskId }) => {
+  // Fix counterpart: this version still filters inline and shows why memoization matters
   console.log('ColumnList render');
 
   return (

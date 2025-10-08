@@ -32,6 +32,7 @@ const AnalyticsDashboardOptimized = () => {
   }, []);
 
   const handleQueryChange = React.useCallback(value => {
+    // Fix: stabilize input handler so memoized children ignore keypress noise
     setQuery(value);
   }, []);
 
@@ -40,6 +41,7 @@ const AnalyticsDashboardOptimized = () => {
   }, []);
 
   const filteredDeals = React.useMemo(() => {
+    // Fix: memoize derived list to avoid recomputing during sync pulses
     return transactions.filter(deal => {
       const matchesStatus = status === 'all' || deal.status === status;
       const matchesQuery = query.length === 0 || deal.owner.toLowerCase().includes(query.toLowerCase());

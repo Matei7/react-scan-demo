@@ -2,6 +2,7 @@ import React from 'react';
 import { calculateTotals } from './calculations';
 
 const SummaryPanelOptimized = React.memo(({ data }) => {
+  // Fix: wraps expensive calculation in useMemo so stable data skips rerenders
   console.log('SummaryPanel render (optimized)');
   const summary = React.useMemo(() => calculateTotals(data), [data]);
 

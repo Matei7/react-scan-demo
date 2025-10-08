@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ChattyTheme,
   FunctionPropProblem,
   FunctionPropSolution,
   NoMemoProblem,
@@ -42,8 +41,6 @@ const simplifiedPairs = [
   },
 ];
 
-const standaloneSimplified = [{ title: 'Chatty context provider', Component: ChattyTheme }];
-
 const ExampleTile = ({ title, Component }) => (
   <article className="card tile">
     <h3>{title}</h3>
@@ -67,12 +64,6 @@ const SimplifiedRepros = () => {
             ))}
           </div>
         ))}
-
-        <div className="quick-grid">
-          {standaloneSimplified.map(({ title, Component }) => (
-            <ExampleTile key={title} title={title} Component={Component} />
-          ))}
-        </div>
       </section>
     </div>
   );

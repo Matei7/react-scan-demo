@@ -1,6 +1,7 @@
 import React from 'react';
 
 const TaskCardOptimized = React.memo(({ task, onReassign, isHighlighted }) => {
+  // Fix: memo + stable handler keep non-highlighted cards idle
   console.log(`TaskCard render (optimized) ${task.id}`);
 
   const handleReassign = React.useCallback(() => {

@@ -6,6 +6,7 @@ import { activityFeed, columns, tasks } from './data';
 import { calculateFocusStats } from './metrics';
 
 const CollaborationBoardOptimized = () => {
+  // Fix: memoized selectors + callbacks stop board churn while highlights rotate
   const [team, setTeam] = React.useState('Platform');
   const [onlyDelayed, setOnlyDelayed] = React.useState(false);
   const [highlightedTaskId, setHighlightedTaskId] = React.useState(null);

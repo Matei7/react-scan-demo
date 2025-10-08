@@ -2,6 +2,7 @@ import React from 'react';
 import { statuses } from './data';
 
 const FilterBarOptimized = React.memo(({ query, onQueryChange, status, onStatusChange }) => (
+  // Fix: memoized navbar ensures input change does not trigger unnecessary renders
   <div className="filters">
     <label>
       Search deals

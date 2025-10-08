@@ -16,12 +16,14 @@ const MegaFormOptimized = () => {
       <h2>Team settings form (optimized)</h2>
       <form className="grid">
         <FormSection title="Identity">
+          {/* Fix: local handlers replaced with memoized field components + reducer dispatch for stable references */}
           <TextFieldOptimized label="Full name" field="name" value={state.name} dispatch={dispatch} />
           <TextFieldOptimized label="Work email" field="email" value={state.email} dispatch={dispatch} />
           <TextFieldOptimized label="Job title" field="title" value={state.title} dispatch={dispatch} />
         </FormSection>
 
         <FormSection title="Preferences">
+          {/* Fix: reducer keeps field state centralized, so only the targeted field re-renders */}
           <ToggleFieldOptimized label="Enable notifications" field="notifications" value={state.notifications} dispatch={dispatch} />
           <ToggleFieldOptimized label="Weekly summary" field="weeklySummary" value={state.weeklySummary} dispatch={dispatch} />
           <NumberFieldOptimized label="Quota" field="quota" value={state.quota} dispatch={dispatch} />

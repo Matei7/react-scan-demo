@@ -38,7 +38,6 @@ All small repros are grouped in `src/components/simplified/`:
 - `function-prop`: `FunctionPropProblem` vs `FunctionPropSolution` — inline callback versus `useCallback`.
 - `no-memo`: `NoMemoProblem` vs `NoMemoSolution` — uncontrolled child versus `React.memo`.
 - `unnecessary-state`: `UnnecessaryStateProblem` vs `UnnecessaryStateSolution` — colocated ticking state versus derived state extracted to a child.
-- `frequent-context`: `ChattyTheme` — context churn forcing passive children to re-render.
 
 The UI (`src/App.js`) renders each pair side-by-side inside compact grids so you can drag either tile into React Scan and immediately compare the render waterfall.
 

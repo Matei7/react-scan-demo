@@ -2,6 +2,7 @@ import React from 'react';
 import ColumnOptimized from './Column.optimized';
 
 const ColumnListOptimized = React.memo(({ columns, columnTasks, onReassign, highlightedTaskId }) => {
+  // Fix: receive pre-grouped memoized data so each column re-renders only when its bucket updates
   console.log('ColumnList render (optimized)');
 
   return (

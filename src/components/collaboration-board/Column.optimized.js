@@ -2,6 +2,7 @@ import React from 'react';
 import TaskCardOptimized from './TaskCard.optimized';
 
 const ColumnOptimized = React.memo(({ title, tasks, onReassign, highlightedTaskId }) => {
+  // Fix: memoized column only re-renders when its task slice or highlight changes
   console.log(`Column render (optimized) ${title}`);
 
   return (

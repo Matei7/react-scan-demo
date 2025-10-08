@@ -1,6 +1,7 @@
 import React from 'react';
 
 const ActivityPanelOptimized = React.memo(({ events }) => {
+  // Fix: memo keeps sidebar static when only filters change
   console.log('ActivityPanel render (optimized)');
 
   return (

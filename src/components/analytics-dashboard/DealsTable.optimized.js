@@ -1,6 +1,7 @@
 import React from 'react';
 
 const DealsTableOptimized = React.memo(({ records }) => {
+  // Fix: table memo ensures filtered list only rerenders when records slice changes
   console.log('DealsTable render (optimized)');
 
   return (
